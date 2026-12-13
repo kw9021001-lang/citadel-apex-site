@@ -186,7 +186,7 @@
   })();
   /* slow or data-saving connections keep the still poster instead of autoplaying video */
   var conn = navigator.connection;
-  if (conn && (conn.saveData || /2g$/.test(conn.effectiveType || ''))) { var hv = $('#heroVid'); hv.removeAttribute('autoplay'); hv.preload = 'none'; hv.innerHTML = ''; hv.load(); $$('video').forEach(function (v) { v.dataset.still = '1'; }); }
+  if (conn && (conn.saveData || /2g$/.test(conn.effectiveType || ''))) { var hv = $('#heroVid'); if (hv) { hv.removeAttribute('autoplay'); hv.preload = 'none'; hv.innerHTML = ''; hv.load(); } $$('video').forEach(function (v) { v.dataset.still = '1'; }); }
 
   /* ---------- videos: load lazily, play only when seen ---------- */
   function prime(v) { if (!v.src && v.dataset.src && !v.dataset.still) { v.src = v.dataset.src; v.load(); } }
@@ -195,7 +195,7 @@
     if (e[0].isIntersecting) { prime(coreVid); coreVid.play().catch(function () {}); } else coreVid.pause();
   }, { threshold: .2 }).observe(coreVid);
   var heroVid = $('#heroVid');
-  if (HAS_IO) new IntersectionObserver(function (e) { if (e[0].isIntersecting) heroVid.play().catch(function () {}); else heroVid.pause(); }, { threshold: .05 }).observe(hero);
+  if (HAS_IO && heroVid) new IntersectionObserver(function (e) { if (e[0].isIntersecting) heroVid.play().catch(function () {}); else heroVid.pause(); }, { threshold: .05 }).observe(hero);
 
   /* ---------- showreel ---------- */
   var scenes = $$('.scene'), tabs = $$('.tabs button'), fill = $('#barFill'), pp = $('#pp'), ppIcon = $('#ppIcon'),
