@@ -241,7 +241,7 @@
     if (e[0].isIntersecting && !userPaused && !reduce) setPlaying(true); else if (!e[0].isIntersecting) setPlaying(false);
   }, { threshold: 0.4 }).observe(player);
 
-  /* ---------- contact form -> WhatsApp ---------- */
+  /* ---------- contact form -> email (Netlify Forms) then WhatsApp ---------- */
   var form = $('#form');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -250,12 +250,28 @@
       var f = form.elements[n], bad = !f.value.trim(); f.classList.toggle('bad', bad); if (bad) ok = false;
     });
     if (!ok) { $('#formNote').textContent = 'Please add your name and a way to reach you.'; return; }
-    var m = 'Hello Citadel Apex Solutions,\n\nName: ' + form.elements.name.value.trim() +
-      '\nContact: ' + form.elements.contact.value.trim() +
+    var v = function (n) { return form.elements[n].value.trim(); };
+    var m = 'Hello Citadel Apex Solutions,\n\nName: ' + v('name') +
+      '\nContact: ' + v('contact') +
       '\nI need: ' + form.elements.type.value +
-      (form.elements.msg.value.trim() ? '\n\n' + form.elements.msg.value.trim() : '');
-    window.open('https://wa.me/2348055777000?text=' + encodeURIComponent(m), '_blank', 'noopener');
-    $('#formNote').textContent = 'WhatsApp should now be open with your message ready to send.';
+      (v('msg') ? '\n\n' + v('msg') : '');
+    var wa = 'https://wa.me/2348055777000?text=' + encodeURIComponent(m);
+    var note = $('#formNote'), btn = form.querySelector('button[type=submit]');
+    var w = window.open('', '_blank');           /* open now so the browser allows it */
+    btn.disabled = true; note.textContent = 'Sending your brief...';
+    var body = new URLSearchParams(new FormData(form)).toString();
+    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
+      .then(function (r) { if (!r.ok) throw new Error('send failed'); return true; })
+      .catch(function () { return false; })
+      .then(function (sent) {
+        btn.disabled = false;
+        if (w && !w.closed) w.location = wa;
+        note.textContent = '';
+        note.appendChild(document.createTextNode((sent ? 'Thank you, your brief has been emailed to our team. ' : 'We could not email it from here, but WhatsApp is the fastest way to reach us. ')));
+        var l = document.createElement('a'); l.href = wa; l.target = '_blank'; l.rel = 'noopener';
+        l.textContent = 'Continue on WhatsApp'; note.appendChild(l);
+        if (sent) form.reset();
+      });
   });
 
   frame();

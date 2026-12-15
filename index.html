@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Citadel Apex Solutions","telephone":"+2348055777000","email":"info@citadelapexsolutions.com","url":"https://citadelapexsolutions.com","address":{"@type":"PostalAddress","streetAddress":"Plot 6C Abdulrahman Okene Close, Off Ligali Ayorinde Street","addressLocality":"Victoria Island","addressRegion":"Lagos","addressCountry":"NG"},"description":"Website, mobile app, fintech and AI tool development company."}
 </script>
@@ -291,7 +291,9 @@
     </div>
 
     <div class="reveal d2">
-      <form class="form" id="form" novalidate>
+      <form class="form" id="form" name="brief" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="brief">
+        <p hidden><label>Leave this empty <input name="bot-field"></label></p>
         <i class="brk tl"></i><i class="brk br"></i>
         <h3>Send us your brief</h3>
         <label>Your name<input name="name" required autocomplete="name" placeholder="Full name"></label>
@@ -301,8 +303,8 @@
             <option>A website</option><option>A mobile app</option><option>A fintech product</option><option>An AI tool or assistant</option><option>Something else</option>
           </select></label>
         <label>Tell us about it<textarea name="msg" rows="4" placeholder="A few lines about your idea, timeline and budget"></textarea></label>
-        <button class="btn btn-red" type="submit">Send on WhatsApp <i class="arr">&rarr;</i></button>
-        <p class="fine" id="formNote">This opens WhatsApp with your message ready to send. We do not store anything on this page.</p>
+        <button class="btn btn-red" type="submit">Send brief <i class="arr">&rarr;</i></button>
+        <p class="fine" id="formNote">We email your brief to our team, then open WhatsApp so you can follow up with us directly.</p>
       </form>
     </div>
   </div>
@@ -329,6 +331,6 @@
   <div class="wrap copy">&copy; <span id="yr">2026</span> Citadel Apex Solutions. All rights reserved.</div>
 </footer>
 
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>
