@@ -241,7 +241,7 @@
     if (e[0].isIntersecting && !userPaused && !reduce) setPlaying(true); else if (!e[0].isIntersecting) setPlaying(false);
   }, { threshold: 0.4 }).observe(player);
 
-  /* ---------- contact form -> email (Netlify Forms) then WhatsApp ---------- */
+  /* ---------- contact form -> email (Formspree) then WhatsApp ---------- */
   var form = $('#form');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -260,7 +260,7 @@
     var w = window.open('', '_blank');           /* open now so the browser allows it */
     btn.disabled = true; note.textContent = 'Sending your brief...';
     var body = new URLSearchParams(new FormData(form)).toString();
-    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
+    fetch('https://formspree.io/f/mzegkzly', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' }, body: body })
       .then(function (r) { if (!r.ok) throw new Error('send failed'); return true; })
       .catch(function () { return false; })
       .then(function (sent) {
