@@ -255,7 +255,7 @@
       '\nContact: ' + v('contact') +
       '\nI need: ' + form.elements.type.value +
       (v('msg') ? '\n\n' + v('msg') : '');
-    var wa = 'https://wa.me/2348055777000?text=' + encodeURIComponent(m);
+    var wa = 'https://wa.me/2347051209999?text=' + encodeURIComponent(m);
     var note = $('#formNote'), btn = form.querySelector('button[type=submit]');
     var w = window.open('', '_blank');           /* open now so the browser allows it */
     btn.disabled = true; note.textContent = 'Sending your brief...';
